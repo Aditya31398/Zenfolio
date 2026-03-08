@@ -1,0 +1,20 @@
+package com.example.backend;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/assets")
+@CrossOrigin(origins = "*")
+public class AssetController {
+
+    @Autowired
+    private AssetRepository assetRepository;
+
+    @GetMapping
+    public List<Asset> getAllAssets() {
+        return assetRepository.findAll();
+    }
+}
