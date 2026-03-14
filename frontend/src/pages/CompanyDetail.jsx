@@ -4,11 +4,10 @@ export default function CompanyDetail() {
   const [asset, setAsset] = useState(null);
 
   useEffect(() => {
-    fetch('http://localhost:8080/api/assets')
+    fetch('http://localhost:8080/api/assets/ZNF')
       .then(res => res.json())
       .then(data => {
-        const found = data.find(a => a.ticker === 'ZNF');
-        if (found) setAsset(found);
+        if (data) setAsset(data);
       })
       .catch(err => console.error(err));
   }, []);
