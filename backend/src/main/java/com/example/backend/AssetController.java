@@ -17,4 +17,9 @@ public class AssetController {
     public List<Asset> getAllAssets() {
         return assetRepository.findAll();
     }
+
+    @GetMapping("/{ticker}")
+    public Asset getAssetByTicker(@PathVariable String ticker) {
+        return assetRepository.findByTicker(ticker);
+    }
 }
